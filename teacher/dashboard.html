@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Teacher Dashboard</h1>
+        <p id="welcomeText">Welcome back!</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab active">Overview</a>
+        <a href="add-data.html" class="nav-tab">Add Data</a>
+        <a href="analytics.html" class="nav-tab">Analytics</a>
+        <a href="reports.html" class="nav-tab">Reports</a>
+        <a href="recommendations.html" class="nav-tab">Recommendations</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="topCount">3</div>
+            <div>Top Performing Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:red;">2</div>
+            <div>Students Needing Help</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="avgScore">85%</div>
+            <div>Average Math Score</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" style="color:green;">+10%</div>
+            <div>Weekly Progress</div>
+        </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="add-data.html" class="btn-primary">Add Student Data</a>
+        <a href="analytics.html" class="btn-success" style="margin-left: 10px;">View Analytics</a>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+    const name = getCurrentUserName();
+    document.getElementById("welcomeText").textContent = "Welcome back, " + name + " 👋";
+
+    const students = getStudents();
+    const avgMath = Math.round(students.reduce((s,st)=>s+Number(st.math),0)/students.length);
+    document.getElementById("avgScore").textContent = avgMath + "%";
+    document.getElementById("topCount").textContent = students.length;
+</script>
+</body>
+</html>

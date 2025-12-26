@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feedback | Student</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Communication Hub</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab">Dashboard</a>
+        <a href="report.html" class="nav-tab">My Report</a>
+        <a href="tracker.html" class="nav-tab">Tracker</a>
+        <a href="feedback.html" class="nav-tab active">Feedback</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div class="recommendation">
+        <b>Teacher:</b> Try more geometry exercises this week.
+    </div>
+    <div class="recommendation">
+        <b>You:</b> I will complete them by Friday ✅
+    </div>
+
+    <div style="background:white; padding:15px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); margin-top:15px;">
+        <div class="form-group">
+            <label>Your Message to Teacher</label>
+            <textarea id="msg" rows="4"></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMsg() {
+        const m = document.getElementById("msg").value;
+        if (!m.trim()) {
+            alert("Write something first");
+            return;
+        }
+        alert("Message sent (just demo).");
+        document.getElementById("msg").value = "";
+    }
+</script>
+</body>
+</html>

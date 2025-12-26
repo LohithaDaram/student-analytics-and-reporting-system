@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Student Performance Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card fade-in">
+        <h2 class="text-center" style="color: var(--primary); margin-bottom: 15px;">Register</h2>
+
+        <div class="role-toggle">
+            <div class="role-option active" onclick="switchRole('teacher', event)">Teacher</div>
+            <div class="role-option" onclick="switchRole('student', event)">Student</div>
+        </div>
+
+        <form id="regForm">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+                <label id="labelId">Email (Teacher) / Student ID</label>
+                <input type="text" id="userId" required>
+            </div>
+            <div class="form-group">
+                <label>Class / Grade</label>
+                <input type="text" id="classInfo" required>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+
+        <div class="text-center" style="margin-top: 15px;">
+            <a href="login.html" class="link-btn">Already have an account? Login</a>
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+    let currentRole = "teacher";
+
+    function switchRole(role, e) {
+        currentRole = role;
+        document.querySelectorAll(".role-option").forEach(r => r.classList.remove("active"));
+        e.target.classList.add("active");
+        const label = document.getElementById("labelId");
+        if (role === "teacher") {
+            label.textContent = "Email (Teacher)";
+        } else {
+            label.textContent = "Student ID";
+        }
+    }
+
+    document.getElementById("regForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        alert("Account created! (stored locally only) Please login now.");
+        window.location.href = "login.html";
+    });
+</script>
+</body>
+</html>

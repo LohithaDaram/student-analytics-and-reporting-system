@@ -1,0 +1,277 @@
+:root {
+    --primary: rgb(81,147,147);
+    --secondary: rgb(99,158,177);
+    --accent: rgb(226,132,85);
+    --light: blanchedalmond;
+    --brown: brown;
+    --lightblue: lightblue;
+    --pink: rgb(255,192,203);
+    --beige: rgb(198,181,156);
+    --darkbrown: rgb(128,99,99);
+    --black: black;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, var(--lightblue), var(--light));
+    min-height: 100vh;
+    color: var(--black);
+}
+
+/* General container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header bar */
+.header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+}
+
+.header p {
+    margin-top: 5px;
+}
+
+/* Navigation tabs */
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.nav-tab {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    background: var(--light);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-tab:hover {
+    background: var(--secondary);
+    color: white;
+}
+
+.nav-tab.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, var(--accent), var(--brown));
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Simple cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--primary);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--darkbrown);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid var(--lightblue);
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Small helper */
+.text-center {
+    text-align: center;
+}
+
+/* Progress bars */
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background: var(--lightblue);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+/* Recommendation box */
+.recommendation {
+    background: linear-gradient(135deg, var(--light), var(--pink));
+    padding: 14px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent);
+    margin-bottom: 12px;
+}
+
+/* Auth card (login, register, etc.) */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--light), var(--beige));
+}
+
+.auth-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 380px;
+}
+
+/* role toggle in login */
+.role-toggle {
+    display: flex;
+    margin-bottom: 15px;
+    background: var(--light);
+    border-radius: 40px;
+    padding: 4px;
+}
+
+.role-option {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.role-option.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Small link button */
+.link-btn {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.link-btn:hover {
+    color: var(--accent);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin: 2px;
+}
+
+/* Simple fade animation */
+.fade-in {
+    animation: fadeIn 0.7s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .nav-tabs {
+        flex-direction: column;
+    }
+}

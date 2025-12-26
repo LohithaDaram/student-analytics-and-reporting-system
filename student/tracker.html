@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tracker | Student</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Learning Tracker</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab">Dashboard</a>
+        <a href="report.html" class="nav-tab">My Report</a>
+        <a href="tracker.html" class="nav-tab active">Tracker</a>
+        <a href="feedback.html" class="nav-tab">Feedback</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">3 / 5</div>
+            <div>Goals Completed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">14</div>
+            <div>Day Streak</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">Gold</div>
+            <div>Current Rank</div>
+        </div>
+    </div>
+
+    <div style="margin-top:20px;">
+        <button class="btn-primary" onclick="addGoal()">Add New Goal</button>
+    </div>
+
+    <div id="goalList" style="margin-top:15px;"></div>
+</div>
+
+<script>
+    const goals = [
+        "Finish Science chapter 4",
+        "Practice 10 algebra problems",
+        "Revise English grammar tenses"
+    ];
+
+    const list = document.getElementById("goalList");
+    goals.forEach(g => {
+        const box = document.createElement("div");
+        box.className = "recommendation";
+        box.textContent = g;
+        list.appendChild(box);
+    });
+
+    function addGoal() {
+        const g = prompt("Enter your new goal:");
+        if (g) {
+            const box = document.createElement("div");
+            box.className = "recommendation";
+            box.textContent = g;
+            list.appendChild(box);
+        }
+    }
+</script>
+</body>
+</html>

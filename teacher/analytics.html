@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics | Teacher</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Analytics & Insights</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab">Dashboard</a>
+        <a href="analytics.html" class="nav-tab active">Analytics</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div style="background:white; padding:15px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+        <canvas id="chart" height="120"></canvas>
+    </div>
+
+    <div class="recommendation" style="margin-top:15px;">
+        <b>Insight:</b> If math scores are low, schedule a revision session.
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+    const students = getStudents();
+    const ctx = document.getElementById("chart").getContext("2d");
+
+    const names = students.map(s => s.name);
+    const mathScores = students.map(s => Number(s.math || 0));
+    const scienceScores = students.map(s => Number(s.science || 0));
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: names,
+            datasets: [
+                {
+                    label: "Math",
+                    data: mathScores,
+                    backgroundColor: "rgba(81,147,147,0.8)"
+                },
+                {
+                    label: "Science",
+                    data: scienceScores,
+                    backgroundColor: "rgba(226,132,85,0.8)"
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

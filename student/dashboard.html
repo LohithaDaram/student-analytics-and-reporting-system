@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Student Dashboard</h1>
+        <p id="welcomeText">Welcome, Student!</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab active">Overview</a>
+        <a href="report.html" class="nav-tab">My Report</a>
+        <a href="tracker.html" class="nav-tab">Learning Tracker</a>
+        <a href="feedback.html" class="nav-tab">Feedback</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div class="text-center" style="margin-bottom:20px;">
+        <h2 style="color: var(--accent);">Overall Grade: A-</h2>
+        <p>Up 5% since last test 🎉</p>
+        <span class="badge">7-day streak</span>
+        <span class="badge">Math Star</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">92%</div>
+            <div>Math</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:92%;"></div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">78%</div>
+            <div>Science</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:78%;"></div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">85%</div>
+            <div>English</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:85%;"></div></div>
+        </div>
+    </div>
+
+    <div class="text-center" style="margin-top:20px;">
+        <h3>Today's Focus</h3>
+        <div class="recommendation" style="display:inline-block; max-width:450px;">
+            Practice Algebra: solve 15 equations and 5 word problems.
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+    const name = getCurrentUserName();
+    document.getElementById("welcomeText").textContent = "Welcome back, " + name + " 😊";
+</script>
+</body>
+</html>

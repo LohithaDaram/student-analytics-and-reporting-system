@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Data | Teacher</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>Add Student Data</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab">Dashboard</a>
+        <a href="add-data.html" class="nav-tab active">Add Data</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div style="background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" id="name">
+        </div>
+        <div class="form-group">
+            <label>Student ID</label>
+            <input type="text" id="id">
+        </div>
+        <div class="form-group">
+            <label>Math (0-100)</label>
+            <input type="number" id="math" min="0" max="100">
+        </div>
+        <div class="form-group">
+            <label>Science (0-100)</label>
+            <input type="number" id="science" min="0" max="100">
+        </div>
+        <div class="form-group">
+            <label>English (0-100)</label>
+            <input type="number" id="english" min="0" max="100">
+        </div>
+
+        <button class="btn-primary" onclick="saveStudent()">Save Data</button>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+    function saveStudent() {
+        const name = document.getElementById("name").value;
+        const id = document.getElementById("id").value;
+        const math = document.getElementById("math").value;
+        const science = document.getElementById("science").value;
+        const english = document.getElementById("english").value;
+
+        if (!name || !id) {
+            alert("Please fill name and id");
+            return;
+        }
+
+        const students = getStudents();
+        students.push({id, name, math, science, english});
+        saveStudents(students);
+
+        alert("Student data saved locally!");
+        window.location.href = "dashboard.html";
+    }
+</script>
+</body>
+</html>

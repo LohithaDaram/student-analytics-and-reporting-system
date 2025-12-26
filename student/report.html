@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Report | Student</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="header">
+    <div class="container">
+        <h1>My Performance Report</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="nav-tabs">
+        <a href="dashboard.html" class="nav-tab">Dashboard</a>
+        <a href="report.html" class="nav-tab active">My Report</a>
+        <a href="tracker.html" class="nav-tab">Tracker</a>
+        <a href="feedback.html" class="nav-tab">Feedback</a>
+        <a href="../login.html" class="nav-tab" style="background: var(--pink);">Logout</a>
+    </div>
+
+    <div style="background:white; padding:15px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+        <canvas id="stuChart" height="130"></canvas>
+    </div>
+
+    <div class="recommendation" style="margin-top:15px;">
+        <b>Top 3 Strengths</b>
+        <ul style="margin-left:16px;">
+            <li>Good problem solving skills</li>
+            <li>Completes homework on time</li>
+            <li>Participates in class</li>
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <b>Areas to Improve</b>
+        <p>Work more on Science experiments and theory understanding.</p>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+    const ctx = document.getElementById("stuChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "radar",
+        data: {
+            labels: ["Math", "Science", "English"],
+            datasets: [{
+                label: "Your Scores",
+                data: [92, 78, 85],
+                backgroundColor: "rgba(255,192,203,0.3)",
+                borderColor: "rgba(81,147,147,1)"
+            }]
+        },
+        options: {
+            scales: {
+                r: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+</script>
+</body>
+</html>
